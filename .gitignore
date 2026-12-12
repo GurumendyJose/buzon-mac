@@ -1,0 +1,29 @@
+# Archivos locales de macOS y Xcode
+.DS_Store
+._*
+xcuserdata/
+*.xcuserstate
+DerivedData/
+
+# Compilación
+Compilacion/
+.build/
+build/
+*.app/
+*.appex/
+*.dSYM/
+*.xcarchive/
+*.log
+*.zip
+
+# Configuración privada, firma y datos de usuario
+.env
+.env.*
+*.p12
+*.p8
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+*.local.xcconfig
+entrada-v2.json

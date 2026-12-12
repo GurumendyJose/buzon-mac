@@ -1,0 +1,129 @@
+Hola, equipo de TI. ¿Pueden revisar y, si está permitido, registrar Buzón para mi cuenta de Microsoft 365? Es una app local para Mac que muestra los últimos 10 correos de la bandeja de entrada y avisa de nuevos mensajes.
+
+Registro de un solo inquilino en Microsoft Entra ID. Plataforma iOS/macOS, ID del paquete ec.jose.buzon y URI de redirección msauth.ec.jose.buzon://auth. Usa OAuth 2.0 como cliente público con PKCE. Solicita el permiso delegado Mail.ReadBasic de Microsoft Graph y offline_access para renovar la sesión. Consulta remitente, asunto, fecha, estado de lectura, identificador y enlace. No envía ni modifica correos.
+
+Necesito los identificadores de aplicación y directorio. Para compartir los datos con el widget también necesito una compilación firmada por el mismo equipo Apple para la app y su extensión, según se detalla abajo. Por favor, no envíen contraseñas, tokens ni secretos de cliente. Gracias.
+
+DATOS PARA LA REVISIÓN TÉCNICA
+
+• Cliente nativo de un solo inquilino para Microsoft 365 y Exchange Online
+  en la nube pública de Microsoft. Se requiere autorización de la empresa.
+  Puede limitarse el acceso al usuario previsto mediante la asignación
+  de aplicaciones de la organización.
+• Registre la plataforma iOS/macOS con el identificador ec.jose.buzon.
+  Compruebe que la URI sea exactamente msauth.ec.jose.buzon://auth.
+  Cliente público. No se utiliza un secreto ni un certificado de cliente.
+• Permiso delegado de Graph Mail.ReadBasic y ámbito offline_access.
+  Quite permisos predeterminados ajenos al uso previsto si los hubiera.
+  No se necesitan permisos de aplicación, escritura ni envío.
+• El permiso permite leer metadatos del correo del usuario. Buzón consulta
+  solo GET https://graph.microsoft.com/v1.0/me/mailFolders/inbox/messages
+  con $top=50 y campos id, from, sender, subject, receivedDateTime,
+  isRead y webLink. Orden descendente por receivedDateTime. Presenta diez.
+  La autenticación se realiza en login.microsoftonline.com mediante el
+  navegador del sistema, código de autorización y PKCE S256.
+• El programa usa una sesión HTTP efímera. No guarda cuerpos de mensajes ni archivos adjuntos.
+  Los identificadores de cliente y directorio se conservan en preferencias.
+  El token de renovación se conserva entre ejecuciones solo si se elige
+  recordar la sesión en el Llavero de macOS. Sin servidor intermediario.
+  Abrir un enlace usa el navegador y las preferencias del propio Outlook.
+• Si el acceso condicional de la empresa requiere un cliente administrado,
+  o si el buzón es local o de otro proveedor, el acceso puede estar bloqueado.
+• La app tiene firma local, sin notarización. Para revisar y recompilar,
+  use la carpeta Codigo, con Swift 6.2 y las herramientas de línea de comandos
+  de Xcode. Compilar.command genera Compilacion/Buzon.app. No instala ni
+  registra aplicaciones en la organización. TI puede aplicar su proceso de
+  firma y distribución tras la revisión.
+
+WIDGET DE ESCRITORIO · FIRMA Y PRIVACIDAD
+
+La versión de prueba se firma localmente. macOS 26 puede omitir las extensiones con firma local incluso cuando la app aparece en la barra. En ella el widget usa datos
+ficticios independientes. La app de la barra de menús admite Microsoft
+Graph tras el registro correspondiente. El widget no solicita permisos
+de red y no recibe las credenciales de Microsoft.
+
+PRIMERA OPCIÓN · PROYECTO DE XCODE
+
+Abra Codigo/Buzon.xcodeproj en Xcode 26 o posterior y asigne el mismo equipo
+a los dos destinos Buzon y EntradaWidget en Signing & Capabilities. Use la
+firma Apple Development para depuración y el esquema Buzon con My Mac.
+Para la distribución corporativa aplique el proceso de firma, autorización
+y notarización que corresponda. El proyecto incorpora la extensión con
+la fase Embed App Extensions. Use el App Group con el prefijo de equipo.
+Si cambia el identificador del host, actualice también la URI de retorno
+de Microsoft Entra, Entra.scheme en Fuentes/Inbox.swift, los esquemas de
+la app y los identificadores asociados de la extensión.
+
+COMPROBACIÓN EN LA MAC DESTINO
+
+La versión 0.2 quedó pendiente de recuperar en el catálogo de widgets del
+equipo de prueba. El ID de extensión de la versión 0.3 es ec.jose.buzon.widget.
+La nueva versión incluye un WidgetBundle y la compilación manual invoca
+NSExtensionMain. La verificación local del binario no acredita que WidgetKit
+publique la extensión. Con la aplicación de la barra abierta, puede revisar
+el registro y la firma con los siguientes comandos de solo lectura.
+
+pluginkit -m -A -D -v -i ec.jose.buzon.widget
+codesign -dv --verbose=3 /Applications/Buzon.app
+codesign -dv --verbose=3 /Applications/Buzon.app/Contents/PlugIns/EntradaWidget.appex
+
+En una compilación con firma de equipo, confirme que TeamIdentifier
+coincida en ambos destinos. En la aplicación de prueba local aparecerá
+sin asignar. No es necesario restablecer las preferencias del escritorio.
+
+SEGUNDA OPCIÓN · COMPILACIÓN MANUAL
+
+Para que la app comparta datos con la extensión de WidgetKit en macOS,
+compile ambos destinos con la misma identidad y el ID de su equipo Apple.
+El script usa el formato de grupo de escritorio TEAMID.ec.jose.buzon.
+De acuerdo con Apple, para este formato macOS valida la coincidencia del
+prefijo con el ID del equipo de firma. El formato group.* tendría otros
+requisitos de aprovisionamiento.
+
+Desde la carpeta Codigo, sustituya los dos valores de ejemplo por los
+de su propia identidad de desarrollo o distribución. No comparta claves.
+
+BUZON_SIGN='Apple Development: NOMBRE DE LA IDENTIDAD' BUZON_TEAM='IDDEQUIPO1' ./Compilar.command
+
+El script compila ec.jose.buzon y la extensión ec.jose.buzon.widget.
+Activa el mismo grupo en los dos Info.plist y en sus entitlements.
+Comprueba que las dos firmas correspondan al ID indicado. Para distribución
+aplique el proceso de su organización, incluido Developer ID y notarización
+cuando correspondan. Compilar.command no envía la app a Apple ni a Microsoft.
+
+En la versión de equipo se escribe entrada-v2.json en el grupo de apps.
+Solo contiene hasta diez remitentes, asuntos, fechas, estados de lectura,
+huellas SHA-256 de los identificadores y el estado y hora de sincronización.
+Se sobrescribe con cada actualización correcta. No se incluyen enlaces web,
+tokens ni el cuerpo del mensaje. Ante desconexión se reemplaza por ejemplos.
+Al salir normalmente se elimina la copia del grupo. Si la app se interrumpe,
+la copia podría permanecer en disco hasta la siguiente apertura. WidgetKit
+puede conservar vistas anteriores hasta la siguiente actualización. Las
+vistas de datos reales caducan a los 30 minutos de la última sincronización.
+Los enlaces locales buzonmac://correo/… se resuelven contra la lista
+actual del menú. No se aceptan direcciones arbitrarias como destinos.
+
+PRUEBAS DESDE LA CARPETA CODIGO
+
+swiftc -swift-version 6 Fuentes/Inbox.swift Fuentes/Microsoft.swift Pruebas/Verificar.swift -o /tmp/VerificarBuzon
+/tmp/VerificarBuzon
+swiftc -swift-version 6 Fuentes/Inbox.swift Fuentes/Microsoft.swift Fuentes/State.swift Fuentes/Views.swift Comun/Desktop.swift Widget/EntradaView.swift Pruebas/Vistas.swift -o /tmp/VerificarVistasBuzon
+/tmp/VerificarVistasBuzon
+
+Tras firmar, abrir la app y agregar cada tamaño desde la galería de macOS.
+Primero probar «Simular correo» en modo demo y comprobar que el widget se
+actualiza. Luego, con una cuenta de prueba autorizada, verificar recepción,
+enlace a un mensaje, notificación y retirada de datos al desconectar.
+
+DOCUMENTACIÓN
+
+https://developer.apple.com/documentation/widgetkit/creating-a-widget-extension
+https://developer.apple.com/documentation/xcode/accessing-app-group-containers
+https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date
+https://learn.microsoft.com/es-es/graph/auth-register-app-v2
+https://learn.microsoft.com/es-es/graph/api/mailfolder-list-messages?view=graph-rest-1.0
+https://learn.microsoft.com/graph/permissions-reference#mailreadbasic
+https://learn.microsoft.com/en-us/entra/msal/objc/single-sign-on-macos-ios
+
+https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices
+https://developer.apple.com/documentation/widgetkit/widgetcenter

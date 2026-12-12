@@ -1,0 +1,429 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		C7F583281154DB3791B65A17 = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.application";
+			includeInIndex = 0;
+			path = "Buzon.app";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		E6608AF06721757F018A1AA3 = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = "EntradaWidget.appex";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		83CE3979190A2EC14B6376C6 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = macosx;
+				MACOSX_DEPLOYMENT_TARGET = "14.4";
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_VERSION = "6.0";
+				ENABLE_DEBUG_DYLIB = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				MARKETING_VERSION = "0.3.0";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ONLY_ACTIVE_ARCH = YES;
+			};
+			name = Debug;
+		};
+		D1A3ECDBDFD87F69A47599AF = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = macosx;
+				MACOSX_DEPLOYMENT_TARGET = "14.4";
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_VERSION = "6.0";
+				ENABLE_DEBUG_DYLIB = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				MARKETING_VERSION = "0.3.0";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ONLY_ACTIVE_ARCH = NO;
+			};
+			name = Release;
+		};
+		90D4F2C1DEB4E2AD33EF67CC = {
+			isa = XCConfigurationList;
+			buildConfigurations = (83CE3979190A2EC14B6376C6, D1A3ECDBDFD87F69A47599AF, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AD58A04C3CA671D4521BF6E5 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F6F4DA8D93E88A08220E03B7;
+			proxyType = 1;
+			remoteGlobalIDString = E0EE99E29CB511065E398433;
+			remoteInfo = EntradaWidget;
+		};
+		37A29D9B8E17E8AAA96A3B50 = {
+			isa = PBXTargetDependency;
+			target = E0EE99E29CB511065E398433;
+			targetProxy = AD58A04C3CA671D4521BF6E5;
+		};
+		B9326C07AACEDBF406C5EACD = {
+			isa = PBXBuildFile;
+			fileRef = E6608AF06721757F018A1AA3;
+			settings = {
+				ATTRIBUTES = (RemoveHeadersOnCopy, );
+			};
+		};
+		CFFF27C96089B93150F3553B = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (B9326C07AACEDBF406C5EACD, );
+			runOnlyForDeploymentPostprocessing = 0;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			name = "Embed App Extensions";
+		};
+		2ED89846E8DF2E29B40A176A = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Fuentes/Inbox.swift";
+			sourceTree = "<group>";
+		};
+		C9C309682782E08CE65ADCBA = {
+			isa = PBXBuildFile;
+			fileRef = 2ED89846E8DF2E29B40A176A;
+		};
+		23DA3BB153C9130C94AC522E = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Comun/Desktop.swift";
+			sourceTree = "<group>";
+		};
+		B269668C809D985B63306270 = {
+			isa = PBXBuildFile;
+			fileRef = 23DA3BB153C9130C94AC522E;
+		};
+		7B820D152EE91D5F79C06E9C = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Widget/EntradaView.swift";
+			sourceTree = "<group>";
+		};
+		B83071A3F212228CB55695E0 = {
+			isa = PBXBuildFile;
+			fileRef = 7B820D152EE91D5F79C06E9C;
+		};
+		2305A47C299698C6E4ED409C = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Widget/EntradaWidget.swift";
+			sourceTree = "<group>";
+		};
+		52324D2F29E52183EA847FD9 = {
+			isa = PBXBuildFile;
+			fileRef = 2305A47C299698C6E4ED409C;
+		};
+		5F0648FB2AA3BBFEC8C8D173 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (C9C309682782E08CE65ADCBA, B269668C809D985B63306270, B83071A3F212228CB55695E0, 52324D2F29E52183EA847FD9, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C982C339EA423CD7D6B51224 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F76ACA5760EE27DBC086F5BB = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C7DA236A2C2CB3E79C7ADCEA = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = EntradaWidget;
+				PRODUCT_BUNDLE_IDENTIFIER = "ec.jose.buzon.widget";
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_ENTITLEMENTS = "Firma/EntradaWidget.entitlements";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Firma/EntradaWidget.plist";
+				ENABLE_APP_SANDBOX = YES;
+				REGISTER_APP_GROUPS = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", "@executable_path/../../../../Frameworks", );
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+			};
+			name = Debug;
+		};
+		E064CCA32B847DA9BC4D198F = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = EntradaWidget;
+				PRODUCT_BUNDLE_IDENTIFIER = "ec.jose.buzon.widget";
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_ENTITLEMENTS = "Firma/EntradaWidget.entitlements";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Firma/EntradaWidget.plist";
+				ENABLE_APP_SANDBOX = YES;
+				REGISTER_APP_GROUPS = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", "@executable_path/../../../../Frameworks", );
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+			};
+			name = Release;
+		};
+		8DCCE5350F0B994916DC0E38 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (C7DA236A2C2CB3E79C7ADCEA, E064CCA32B847DA9BC4D198F, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E0EE99E29CB511065E398433 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8DCCE5350F0B994916DC0E38;
+			buildPhases = (5F0648FB2AA3BBFEC8C8D173, C982C339EA423CD7D6B51224, F76ACA5760EE27DBC086F5BB, );
+			buildRules = ();
+			dependencies = ();
+			name = EntradaWidget;
+			productName = EntradaWidget;
+			productReference = E6608AF06721757F018A1AA3;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C235F4B80ED25B6B003534AB = {
+			isa = PBXBuildFile;
+			fileRef = 2ED89846E8DF2E29B40A176A;
+		};
+		B5500D99B8E8CEEAA261DB56 = {
+			isa = PBXBuildFile;
+			fileRef = 23DA3BB153C9130C94AC522E;
+		};
+		E520905B447ED4736F176A55 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Fuentes/App.swift";
+			sourceTree = "<group>";
+		};
+		E46B279F058171C92FA769C8 = {
+			isa = PBXBuildFile;
+			fileRef = E520905B447ED4736F176A55;
+		};
+		8687023E8FF94488B792D1B3 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Fuentes/Microsoft.swift";
+			sourceTree = "<group>";
+		};
+		5788207959A0280F667201EE = {
+			isa = PBXBuildFile;
+			fileRef = 8687023E8FF94488B792D1B3;
+		};
+		CF0F058ACB4326FBC3761655 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Fuentes/State.swift";
+			sourceTree = "<group>";
+		};
+		990EBE5D708F45D48610EE9D = {
+			isa = PBXBuildFile;
+			fileRef = CF0F058ACB4326FBC3761655;
+		};
+		7348676303212BF64B4975BC = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "Fuentes/Views.swift";
+			sourceTree = "<group>";
+		};
+		B46ED89DAE5F6D97476B9B5D = {
+			isa = PBXBuildFile;
+			fileRef = 7348676303212BF64B4975BC;
+		};
+		38EA89741838922C73DD0246 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (C235F4B80ED25B6B003534AB, B5500D99B8E8CEEAA261DB56, E46B279F058171C92FA769C8, 5788207959A0280F667201EE, 990EBE5D708F45D48610EE9D, B46ED89DAE5F6D97476B9B5D, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00F34CDD3ACFC2F5BC497B = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C995D1F4B82A4251EA2CEA5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "image.icns";
+			path = "Firma/Buzon.icns";
+			sourceTree = "<group>";
+		};
+		8B805345D8CEF3072BC73907 = {
+			isa = PBXBuildFile;
+			fileRef = 5C995D1F4B82A4251EA2CEA5;
+		};
+		4C925E93B160B6563D3C3214 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (8B805345D8CEF3072BC73907, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1BFCA6131DEC0EFC2697316 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = Buzon;
+				PRODUCT_BUNDLE_IDENTIFIER = "ec.jose.buzon";
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_ENTITLEMENTS = "Firma/Buzon.entitlements";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Firma/Buzon.plist";
+				ENABLE_APP_SANDBOX = YES;
+				REGISTER_APP_GROUPS = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", );
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+			};
+			name = Debug;
+		};
+		A77E6169A361319813EE4F52 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = Buzon;
+				PRODUCT_BUNDLE_IDENTIFIER = "ec.jose.buzon";
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_ENTITLEMENTS = "Firma/Buzon.entitlements";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Firma/Buzon.plist";
+				ENABLE_APP_SANDBOX = YES;
+				REGISTER_APP_GROUPS = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", );
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+			};
+			name = Release;
+		};
+		48ACE0A47F287F758D49026A = {
+			isa = XCConfigurationList;
+			buildConfigurations = (F1BFCA6131DEC0EFC2697316, A77E6169A361319813EE4F52, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D08900B510408BBA93DBF826 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 48ACE0A47F287F758D49026A;
+			buildPhases = (38EA89741838922C73DD0246, AA00F34CDD3ACFC2F5BC497B, 4C925E93B160B6563D3C3214, CFFF27C96089B93150F3553B, );
+			buildRules = ();
+			dependencies = (37A29D9B8E17E8AAA96A3B50, );
+			name = Buzon;
+			productName = Buzon;
+			productReference = C7F583281154DB3791B65A17;
+			productType = "com.apple.product-type.application";
+		};
+		FBDC4F23F93125BBEEAE800C = {
+			isa = PBXGroup;
+			children = (C7F583281154DB3791B65A17, E6608AF06721757F018A1AA3, );
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CC7851EF6EA370B5845164C7 = {
+			isa = PBXGroup;
+			children = (E520905B447ED4736F176A55, 2ED89846E8DF2E29B40A176A, 8687023E8FF94488B792D1B3, CF0F058ACB4326FBC3761655, 7348676303212BF64B4975BC, );
+			name = "Buzón";
+			sourceTree = "<group>";
+		};
+		87C5F17F2C380F8EDC5988EC = {
+			isa = PBXGroup;
+			children = (23DA3BB153C9130C94AC522E, );
+			name = "Datos compartidos";
+			sourceTree = "<group>";
+		};
+		BEFF8D37109FE35FA399ED84 = {
+			isa = PBXGroup;
+			children = (7B820D152EE91D5F79C06E9C, 2305A47C299698C6E4ED409C, );
+			name = Widget;
+			sourceTree = "<group>";
+		};
+		04C96DA64ADF636CAED12A8B = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.plist.entitlements";
+			path = "Firma/Buzon.entitlements";
+			sourceTree = "<group>";
+		};
+		E77802A643ADC729A7F64F18 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.plist.xml";
+			path = "Firma/Buzon.plist";
+			sourceTree = "<group>";
+		};
+		C6AC89F560A00950B87AA597 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.plist.entitlements";
+			path = "Firma/EntradaWidget.entitlements";
+			sourceTree = "<group>";
+		};
+		C99D22086F61DA5A16F7E028 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.plist.xml";
+			path = "Firma/EntradaWidget.plist";
+			sourceTree = "<group>";
+		};
+		8568A03F36ADDBD127D1F7AE = {
+			isa = PBXGroup;
+			children = (04C96DA64ADF636CAED12A8B, 5C995D1F4B82A4251EA2CEA5, E77802A643ADC729A7F64F18, C6AC89F560A00950B87AA597, C99D22086F61DA5A16F7E028, );
+			name = Firma;
+			sourceTree = "<group>";
+		};
+		B28B7AF69320201D1CF206EB = {
+			isa = PBXGroup;
+			children = (CC7851EF6EA370B5845164C7, 87C5F17F2C380F8EDC5988EC, BEFF8D37109FE35FA399ED84, 8568A03F36ADDBD127D1F7AE, FBDC4F23F93125BBEEAE800C, );
+			sourceTree = "<group>";
+		};
+		F6F4DA8D93E88A08220E03B7 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					E0EE99E29CB511065E398433 = {
+						CreatedOnToolsVersion = "26.0";
+						ProvisioningStyle = Automatic;
+					};
+					D08900B510408BBA93DBF826 = {
+						CreatedOnToolsVersion = "26.0";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 90D4F2C1DEB4E2AD33EF67CC;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (es, en, Base, );
+			mainGroup = B28B7AF69320201D1CF206EB;
+			productRefGroup = FBDC4F23F93125BBEEAE800C;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (D08900B510408BBA93DBF826, E0EE99E29CB511065E398433, );
+		};
+	};
+	rootObject = F6F4DA8D93E88A08220E03B7;
+}

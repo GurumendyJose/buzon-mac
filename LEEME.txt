@@ -1,0 +1,81 @@
+BUZÓN PARA MAC 0.3
+Widget de escritorio y menú superior · Apple Silicon · macOS 14.4 o posterior
+
+SI LA VERSIÓN 0.2 NO FIGURA EN LA GALERÍA
+
+1. Abre el sobre de Buzón en la barra superior y pulsa el botón de encendido
+   para salir. Cierra la galería de widgets si sigue abierta.
+
+2. Descomprime el ZIP. En Finder, arrastra la nueva app Buzon.app a
+   Aplicaciones. Actualiza la copia anterior si Finder te lo pregunta.
+   Abre Buzón desde Aplicaciones. En el engranaje del menú comprueba
+   que aparezca «Widget de escritorio · 0.3».
+
+3. Haz clic derecho en el escritorio → Editar widgets. Busca Buzón.
+   Si aparece, añade el widget grande o extragrande. En el engranaje,
+   «Comprobar» consulta si macOS ya tiene añadido el widget de esta versión.
+   Ese botón no instala widgets ni puede confirmar si están en la galería.
+
+4. Si Buzón sigue ausente, pasa a la firma con Xcode. No tienes que conectar
+   Outlook para probar la galería. La app de prueba lleva firma local y no
+   está notarizada. macOS puede excluir la extensión de la galería incluso
+   si la app se ejecuta. Si el sistema bloquea la app, conserva las
+   protecciones de tu Mac y consulta a TI.
+
+FIRMA CON XCODE
+
+Si es una Mac administrada por tu empresa o no tienes experiencia con Xcode,
+puedes entregar el ZIP y Para-TI.txt a TI. La firma de Apple y el permiso
+para leer tu buzón de Microsoft 365 son dos trámites independientes.
+
+• Con Xcode instalado, ve a Xcode → Settings → Apple Accounts y añade la
+  cuenta de Apple autorizada para esta prueba. No compartas la contraseña.
+• Abre Codigo/Buzon.xcodeproj. En el navegador de la izquierda elige el
+  proyecto Buzon. En TARGETS, selecciona Buzon → Signing & Capabilities.
+  Mantén activada la firma automática y selecciona tu equipo en Team.
+  Repite el paso para EntradaWidget con el mismo equipo.
+• Elige el esquema Buzon y el destino My Mac. Con la versión anterior
+  cerrada, pulsa ⌘R. Cuando aparezca el sobre, vuelve a abrir la galería.
+  Si Xcode muestra un error de firma, pide a TI que revise el certificado,
+  las capacidades del equipo y los dos identificadores de aplicación.
+
+PARA UTILIZAR LA CUENTA DE TRABAJO
+
+• En el menú, abre el engranaje → «Copiar solicitud para TI». El botón copia
+  el texto sin enviarlo. La carpeta incluye Para-TI.txt y el código fuente.
+• Menú y notificaciones. Se necesita una cuenta de Microsoft 365 con Exchange
+  Online, el registro de Buzón en Microsoft Entra y los permisos de tu
+  organización. Escribe los dos identificadores en Ajustes e inicia sesión
+  en la página de Microsoft. Puedes guardar la sesión en el Llavero.
+• Widget con datos reales. TI debe firmar la app y su extensión con el mismo
+  equipo Apple y habilitar su grupo compartido. La descarga local no lleva
+  esa firma. Autorizar solo Microsoft 365 no cambia la demo del widget.
+• En la compilación con grupo compartido, cada fila de correo real abre
+  su mensaje en Outlook web si sigue entre los diez recientes. Si ya no
+  figura allí, se abre el menú. «Abrir Outlook» abre la app instalada o,
+  si no está disponible, la bandeja web.
+
+USO Y PRIVACIDAD
+
+Buzón debe seguir abierto en la barra superior. Consulta cada minuto con
+la Mac activa y conexión disponible. Outlook puede estar cerrado. macOS
+puede tardar en actualizar el widget aunque el menú ya esté al día.
+El contador solo incluye los mensajes sin leer de los diez más recientes.
+El primer acceso no genera avisos. Los mensajes nuevos detectados en una
+consulta se agrupan en un aviso que muestra solo la cantidad. La app puede
+omitir llegadas masivas, cambios durante el reposo o mensajes que una regla
+saque de la bandeja antes de la consulta.
+
+En el escritorio se ven remitente y asunto. Tenlo en cuenta al compartir
+pantalla. El engranaje → «Desconectar» detiene las consultas, elimina la
+sesión guardada por Buzón y vuelve a los ejemplos. La actualización del
+widget podría demorarse según el sistema.
+
+VERIFICACIÓN DE ESTA ENTREGA
+
+El ZIP incluye una app de prueba local y el proyecto para firmarla.
+Se revisaron las firmas locales, las dos vistas, enlaces internos y
+respuestas simuladas de Microsoft. El inicio de la extensión se ajustó
+al de los widgets de macOS y se le asignó un identificador nuevo.
+No se ha confirmado el registro de esta versión en la galería, la
+compilación en Xcode con un equipo de Apple ni la conexión institucional.
